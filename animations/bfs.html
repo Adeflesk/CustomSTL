@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BFS Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #graph { position: relative; width: 400px; height: 300px; margin-bottom: 20px;}
+  .node { position: absolute; width: 50px; height: 50px; background: #3498db; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; transition: 0.5s;}
+  .node.visited { background: #2ecc71; transform: scale(1.1);}
+  .node.current { background: #f1c40f; color: black; transform: scale(1.2);}
+  .edge { position: absolute; background: #7f8c8d; transform-origin: 0 50%; z-index: -1;}
+  
+  #queue-container { display: flex; gap: 5px; height: 50px; align-items: center; margin-bottom: 20px;}
+  .queue-slot { width: 40px; height: 40px; background: #95a5a6; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 4px; transition: 0.5s; opacity: 1;}
+  .queue-slot.entering { transform: scale(0); opacity: 0; }
+  .queue-slot.leaving { transform: translateY(-50px); opacity: 0; }
+  
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #3498db; }
+</style>
+</head>
+<body>
+<h1>Breadth-First Search (BFS)</h1>
+<div id="graph">
+  <div id="edge-AB" class="edge" style="width: 100px; height: 4px; left: 200px; top: 75px; transform: rotate(-30deg);"></div>
+  <div id="edge-AC" class="edge" style="width: 100px; height: 4px; left: 200px; top: 75px; transform: rotate(30deg);"></div>
+  <div id="edge-BD" class="edge" style="width: 80px; height: 4px; left: 110px; top: 125px; transform: rotate(90deg);"></div>
+  <div id="edge-CE" class="edge" style="width: 80px; height: 4px; left: 290px; top: 125px; transform: rotate(90deg);"></div>
+  
+  <div id="node-A" class="node" style="left: 175px; top: 50px;">A</div>
+  <div id="node-B" class="node" style="left: 85px; top: 100px;">B</div>
+  <div id="node-C" class="node" style="left: 265px; top: 100px;">C</div>
+  <div id="node-D" class="node" style="left: 85px; top: 200px;">D</div>
+  <div id="node-E" class="node" style="left: 265px; top: 200px;">E</div>
+</div>
+<div id="queue-container"></div>
+<div id="caption">Initializing graph...</div>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const caption = document.getElementById('caption');
+  const qc = document.getElementById('queue-container');
+  let qElements = [];
+  
+  function pushQ(val) {
+      let el = document.createElement('div');
+      el.className = 'queue-slot entering';
+      el.innerText = val;
+      qc.appendChild(el);
+      qElements.push(el);
+      setTimeout(() => el.classList.remove('entering'), 50);
+  }
+  
+  function popQ() {
+      if (qElements.length === 0) return null;
+      let el = qElements.shift();
+      el.classList.add('leaving');
+      setTimeout(() => el.remove(), 500);
+      return el.innerText;
+  }
+  
+  async function visit(node, cap) {
+      caption.innerText = cap;
+      document.getElementById(`node-${node}`).classList.add('visited');
+      await sleep(1500);
+  }
+  
+  async function run() {
+    await sleep(1000);
+    caption.innerText = "Enqueue start node A";
+    pushQ('A');
+    document.getElementById(`node-A`).classList.add('current');
+    await sleep(1500);
+    
+    // Pop A
+    let cur = popQ();
+    await visit('A', "Dequeue A, mark visited. Enqueue neighbors B, C");
+    document.getElementById(`node-A`).classList.remove('current');
+    pushQ('B'); pushQ('C');
+    await sleep(1500);
+    
+    // Pop B
+    cur = popQ();
+    document.getElementById(`node-B`).classList.add('current');
+    await visit('B', "Dequeue B, mark visited. Enqueue neighbor D");
+    document.getElementById(`node-B`).classList.remove('current');
+    pushQ('D');
+    await sleep(1500);
+    
+    // Pop C
+    cur = popQ();
+    document.getElementById(`node-C`).classList.add('current');
+    await visit('C', "Dequeue C, mark visited. Enqueue neighbor E");
+    document.getElementById(`node-C`).classList.remove('current');
+    pushQ('E');
+    await sleep(1500);
+    
+    // Pop D
+    cur = popQ();
+    document.getElementById(`node-D`).classList.add('current');
+    await visit('D', "Dequeue D, mark visited. No unvisited neighbors.");
+    document.getElementById(`node-D`).classList.remove('current');
+    await sleep(1500);
+    
+    // Pop E
+    cur = popQ();
+    document.getElementById(`node-E`).classList.add('current');
+    await visit('E', "Dequeue E, mark visited. No unvisited neighbors.");
+    document.getElementById(`node-E`).classList.remove('current');
+    await sleep(1500);
+    
+    caption.innerText = "Queue is empty. BFS complete!";
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

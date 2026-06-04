@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Selection Sort Animation</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  h1 { margin-bottom: 20px; }
+  .bar { width: 60px; margin: 0 10px; background: #3498db; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; font-size: 24px; transition: all 0.4s ease; border-radius: 8px 8px 0 0; }
+  #container { display: flex; align-items: flex-end; height: 250px; margin-bottom: 40px; }
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; color: #ecf0f1; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #9b59b6; }
+  .scanning { background: #e74c3c; } 
+  .current-min { background: #9b59b6 !important; } 
+  .swapping { background: #f1c40f !important; } 
+  .sorted { background: #2ecc71 !important; } 
+</style>
+</head>
+<body>
+<h1>Selection Sort</h1>
+<div id="container"></div>
+<div id="caption">Initializing array...</div>
+<script>
+  const arr = [9, 5, 2, 8, 1];
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  let bars = [];
+  
+  arr.forEach(val => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (val * 25) + 'px';
+    bar.innerText = val;
+    container.appendChild(bar);
+    bars.push(bar);
+  });
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function selectionSort() {
+    await sleep(1500);
+    let n = arr.length;
+    for (let i = 0; i < n - 1; i++) {
+      let min_idx = i;
+      bars[min_idx].classList.add('current-min');
+      caption.innerText = `Searching the unsorted region...\nAssuming ${arr[min_idx]} is the minimum.`;
+      await sleep(1200);
+      
+      for (let j = i + 1; j < n; j++) {
+        bars[j].classList.add('scanning');
+        caption.innerText = `Scanning... is ${arr[j]} smaller than our current minimum ${arr[min_idx]}?`;
+        await sleep(1000);
+        
+        if (arr[j] < arr[min_idx]) {
+          caption.innerText = `Yes! Found a new current minimum: ${arr[j]}.`;
+          bars[min_idx].classList.remove('current-min');
+          min_idx = j;
+          bars[min_idx].classList.remove('scanning');
+          bars[min_idx].classList.add('current-min');
+          await sleep(1000);
+        } else {
+          caption.innerText = `No. Continuing scan...`;
+          await sleep(600);
+          bars[j].classList.remove('scanning');
+        }
+      }
+      
+      if (min_idx !== i) {
+        caption.innerText = `Scan complete! Swapping the absolute minimum (${arr[min_idx]}) to the front of the unsorted region.`;
+        bars[i].classList.add('swapping');
+        bars[min_idx].classList.add('swapping');
+        bars[min_idx].classList.remove('current-min');
+        await sleep(1000);
+        
+        let temp = arr[i];
+        arr[i] = arr[min_idx];
+        arr[min_idx] = temp;
+        
+        bars[i].style.height = (arr[i] * 25) + 'px';
+        bars[i].innerText = arr[i];
+        bars[min_idx].style.height = (arr[min_idx] * 25) + 'px';
+        bars[min_idx].innerText = arr[min_idx];
+        
+        await sleep(1000);
+        bars[i].classList.remove('swapping');
+        bars[min_idx].classList.remove('swapping');
+      } else {
+        bars[i].classList.remove('current-min');
+        caption.innerText = `Scan complete! ${arr[i]} is already the minimum.`;
+        await sleep(1000);
+      }
+      
+      bars[i].classList.add('sorted');
+      caption.innerText = `Element ${arr[i]} is locked into its final sorted position.`;
+      await sleep(1200);
+    }
+    bars[n - 1].classList.add('sorted');
+    caption.innerText = `All elements selected and sorted!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  selectionSort();
+</script>
+</body>
+</html>

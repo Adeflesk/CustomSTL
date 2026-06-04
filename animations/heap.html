@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Max Heap Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #container { display: flex; gap: 5px; margin-bottom: 20px;}
+  .slot { width: 60px; height: 60px; background: #34495e; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 4px; transition: all 0.5s;}
+  .slot.filled { background: #9b59b6; }
+  .slot.highlight { background: #f1c40f; color: black; transform: scale(1.1);}
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #9b59b6; }
+</style>
+</head>
+<body>
+<h1>Max Heap (Array Representation)</h1>
+<div id="container">
+    <div class="slot" id="slot-0"></div>
+    <div class="slot" id="slot-1"></div>
+    <div class="slot" id="slot-2"></div>
+    <div class="slot" id="slot-3"></div>
+</div>
+<div id="caption">Initializing Max Heap...</div>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const caption = document.getElementById('caption');
+  
+  async function run() {
+    await sleep(1000);
+    let s0 = document.getElementById('slot-0');
+    let s1 = document.getElementById('slot-1');
+    let s2 = document.getElementById('slot-2');
+    let s3 = document.getElementById('slot-3');
+    
+    // Push 10
+    caption.innerText = "push(10): Appending to the end of the array.";
+    s0.innerText = "10"; s0.classList.add('filled');
+    await sleep(1500);
+    
+    // Push 30
+    caption.innerText = "push(30): Appending to the end of the array.";
+    s1.innerText = "30"; s1.classList.add('filled');
+    await sleep(1500);
+    
+    caption.innerText = "heapifyUp: 30 > 10, swapping to maintain Max Heap property!";
+    s0.classList.add('highlight'); s1.classList.add('highlight');
+    await sleep(1000);
+    s0.innerText = "30"; s1.innerText = "10";
+    await sleep(1000);
+    s0.classList.remove('highlight'); s1.classList.remove('highlight');
+    
+    // Push 20
+    caption.innerText = "push(20): Appending to the end of the array.";
+    s2.innerText = "20"; s2.classList.add('filled');
+    await sleep(1500);
+    
+    caption.innerText = "heapifyUp: 20 < 30, so it stays in place.";
+    await sleep(1500);
+    
+    caption.innerText = "Max Heap operations complete!";
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

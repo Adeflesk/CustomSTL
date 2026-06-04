@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bubble Sort Animation</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  h1 { margin-bottom: 20px; }
+  .bar { width: 60px; margin: 0 10px; background: #3498db; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; font-size: 24px; transition: all 0.4s ease; border-radius: 8px 8px 0 0; }
+  #container { display: flex; align-items: flex-end; height: 250px; margin-bottom: 40px; }
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; color: #ecf0f1; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #3498db; }
+  .comparing { background: #e74c3c; } 
+  .swapping { background: #f1c40f; } 
+  .sorted { background: #2ecc71; } 
+</style>
+</head>
+<body>
+<h1>Bubble Sort</h1>
+<div id="container"></div>
+<div id="caption">Initializing array...</div>
+<script>
+  const arr = [5, 2, 9, 1, 5];
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  let bars = [];
+  
+  arr.forEach(val => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (val * 25) + 'px';
+    bar.innerText = val;
+    container.appendChild(bar);
+    bars.push(bar);
+  });
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function bubbleSort() {
+    await sleep(1500); 
+    let n = arr.length;
+    for (let i = 0; i < n - 1; i++) {
+      for (let j = 0; j < n - i - 1; j++) {
+        bars[j].classList.add('comparing');
+        bars[j+1].classList.add('comparing');
+        caption.innerText = `Comparing ${arr[j]} and ${arr[j+1]}...\nIs ${arr[j]} greater than ${arr[j+1]}?`;
+        await sleep(1200);
+        
+        if (arr[j] > arr[j+1]) {
+          bars[j].classList.replace('comparing', 'swapping');
+          bars[j+1].classList.replace('comparing', 'swapping');
+          caption.innerText = `Yes! ${arr[j]} is greater than ${arr[j+1]}, so we swap them.`;
+          await sleep(800);
+          
+          let temp = arr[j];
+          arr[j] = arr[j+1];
+          arr[j+1] = temp;
+          
+          bars[j].style.height = (arr[j] * 25) + 'px';
+          bars[j].innerText = arr[j];
+          bars[j+1].style.height = (arr[j+1] * 25) + 'px';
+          bars[j+1].innerText = arr[j+1];
+          
+          await sleep(1000);
+          bars[j].classList.remove('swapping');
+          bars[j+1].classList.remove('swapping');
+        } else {
+          caption.innerText = `No, they are in the correct order.\nMoving to the next pair.`;
+          await sleep(1000);
+          bars[j].classList.remove('comparing');
+          bars[j+1].classList.remove('comparing');
+        }
+      }
+      bars[n - 1 - i].classList.add('sorted');
+      caption.innerText = `Pass complete! The largest remaining element (${arr[n - 1 - i]}) has bubbled to the top and is locked.`;
+      await sleep(1500);
+    }
+    bars[0].classList.add('sorted');
+    caption.innerText = `Array is fully sorted!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  bubbleSort();
+</script>
+</body>
+</html>

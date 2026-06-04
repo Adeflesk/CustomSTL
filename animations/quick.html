@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quick Sort Animation</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  .bar { width: 40px; margin: 0 5px; background: #3498db; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; font-size: 20px; transition: all 0.4s ease; border-radius: 8px 8px 0 0; }
+  #container { display: flex; align-items: flex-end; height: 250px; margin-bottom: 40px; }
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #9b59b6; }
+  .pivot { background: #9b59b6 !important; }
+  .scanning { background: #e74c3c !important; }
+  .swapping { background: #f1c40f !important; }
+  .sorted { background: #2ecc71 !important; }
+</style>
+</head>
+<body>
+<h1>Quick Sort</h1>
+<div id="container"></div>
+<div id="caption">Initializing...</div>
+<script>
+  let arr = [9, 5, 2, 8, 1, 4, 7, 3];
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  let bars = [];
+  
+  arr.forEach(val => {
+    let bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (val * 25) + 'px';
+    bar.innerText = val;
+    container.appendChild(bar);
+    bars.push(bar);
+  });
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function partition(low, high) {
+    let pivot = arr[high];
+    bars[high].classList.add('pivot');
+    caption.innerText = `Selecting ${pivot} as the pivot.`;
+    await sleep(1200);
+
+    let i = (low - 1);
+    for (let j = low; j <= high - 1; j++) {
+      bars[j].classList.add('scanning');
+      caption.innerText = `Is ${arr[j]} < pivot (${pivot})?`;
+      await sleep(800);
+      
+      if (arr[j] < pivot) {
+        i++;
+        if (i !== j) {
+            caption.innerText = `Yes! Swapping ${arr[i]} and ${arr[j]}.`;
+            bars[i].classList.add('swapping');
+            bars[j].classList.replace('scanning', 'swapping');
+            await sleep(800);
+            
+            let temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            
+            bars[i].style.height = (arr[i] * 25) + 'px';
+            bars[i].innerText = arr[i];
+            bars[j].style.height = (arr[j] * 25) + 'px';
+            bars[j].innerText = arr[j];
+            
+            await sleep(800);
+            bars[i].classList.remove('swapping');
+            bars[j].classList.remove('swapping');
+        } else {
+            caption.innerText = `Yes! But it's already on the left side.`;
+            await sleep(500);
+            bars[j].classList.remove('scanning');
+        }
+      } else {
+        caption.innerText = `No. Moving on.`;
+        await sleep(500);
+        bars[j].classList.remove('scanning');
+      }
+    }
+    
+    caption.innerText = `Partition complete! Swapping pivot ${pivot} into its correct position.`;
+    bars[i+1].classList.add('swapping');
+    bars[high].classList.add('swapping');
+    await sleep(800);
+
+    let temp = arr[i+1];
+    arr[i+1] = arr[high];
+    arr[high] = temp;
+
+    bars[i+1].style.height = (arr[i+1] * 25) + 'px';
+    bars[i+1].innerText = arr[i+1];
+    bars[high].style.height = (arr[high] * 25) + 'px';
+    bars[high].innerText = arr[high];
+    
+    await sleep(800);
+    bars[high].classList.remove('swapping');
+    bars[high].classList.remove('pivot');
+    bars[i+1].classList.remove('swapping');
+    bars[i+1].classList.add('sorted');
+    
+    return i + 1;
+  }
+
+  async function quickSort(low, high) {
+    if (low < high) {
+      let pi = await partition(low, high);
+      await quickSort(low, pi - 1);
+      await quickSort(pi + 1, high);
+    } else if (low >= 0 && low < arr.length && low === high) {
+        bars[low].classList.add('sorted');
+    }
+  }
+
+  async function run() {
+    await sleep(1000);
+    await quickSort(0, arr.length - 1);
+    caption.innerText = `Quick sort complete!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

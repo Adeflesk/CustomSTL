@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dijkstra Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #graph { position: relative; width: 400px; height: 300px; margin-bottom: 20px;}
+  .node { position: absolute; width: 60px; height: 60px; background: #8e44ad; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; transition: 0.5s; font-size: 14px;}
+  .node span { font-size: 20px; }
+  .node.visited { background: #2ecc71; transform: scale(1.1);}
+  .node.current { background: #f1c40f; color: black; transform: scale(1.2);}
+  .edge { position: absolute; background: #7f8c8d; transform-origin: 0 50%; z-index: -1; display:flex; align-items:flex-start; justify-content:center; padding-bottom: 10px; color: #ecf0f1; font-weight: bold;}
+  
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #8e44ad; }
+</style>
+</head>
+<body>
+<h1>Dijkstra's Shortest Path</h1>
+<div id="graph">
+  <!-- A -> B (4) -->
+  <div id="edge-AB" class="edge" style="width: 150px; height: 4px; left: 130px; top: 80px; transform: rotate(0deg);">4</div>
+  <!-- A -> C (2) -->
+  <div id="edge-AC" class="edge" style="width: 140px; height: 4px; left: 130px; top: 80px; transform: rotate(45deg);">2</div>
+  <!-- C -> B (1) -->
+  <div id="edge-CB" class="edge" style="width: 140px; height: 4px; left: 230px; top: 180px; transform: rotate(-45deg);">1</div>
+  
+  <div id="node-A" class="node" style="left: 100px; top: 50px;"><span>A</span><div id="dist-A">∞</div></div>
+  <div id="node-B" class="node" style="left: 280px; top: 50px;"><span>B</span><div id="dist-B">∞</div></div>
+  <div id="node-C" class="node" style="left: 200px; top: 150px;"><span>C</span><div id="dist-C">∞</div></div>
+</div>
+<div id="caption">Initializing graph...</div>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const caption = document.getElementById('caption');
+  
+  async function updateDist(node, val) {
+      document.getElementById(`dist-${node}`).innerText = val;
+      document.getElementById(`node-${node}`).style.borderColor = "#f1c40f";
+      document.getElementById(`node-${node}`).style.borderWidth = "4px";
+      document.getElementById(`node-${node}`).style.borderStyle = "solid";
+      await sleep(500);
+      document.getElementById(`node-${node}`).style.borderWidth = "0px";
+  }
+  
+  async function run() {
+    await sleep(1000);
+    caption.innerText = "Start at A. Distance to A is 0.";
+    await updateDist('A', 0);
+    document.getElementById(`node-A`).classList.add('current');
+    await sleep(1500);
+    
+    caption.innerText = "Relax neighbors of A: B (cost 4) and C (cost 2)";
+    await updateDist('B', 4);
+    await updateDist('C', 2);
+    document.getElementById(`node-A`).classList.remove('current');
+    document.getElementById(`node-A`).classList.add('visited');
+    await sleep(2000);
+    
+    caption.innerText = "Next smallest distance is C (2). Move to C.";
+    document.getElementById(`node-C`).classList.add('current');
+    await sleep(1500);
+    
+    caption.innerText = "Relax neighbors of C: B (cost 2+1 = 3). 3 < 4, so update B!";
+    await updateDist('B', 3);
+    document.getElementById(`node-C`).classList.remove('current');
+    document.getElementById(`node-C`).classList.add('visited');
+    await sleep(2000);
+    
+    caption.innerText = "Next smallest distance is B (3). Move to B.";
+    document.getElementById(`node-B`).classList.add('current');
+    await sleep(1500);
+    
+    caption.innerText = "B has no unvisited neighbors. Mark B visited.";
+    document.getElementById(`node-B`).classList.remove('current');
+    document.getElementById(`node-B`).classList.add('visited');
+    await sleep(1500);
+    
+    caption.innerText = "All reachable nodes visited. Shortest paths found!";
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Binary Search Animation</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  .bar { width: 50px; margin: 0 5px; background: #3498db; display: flex; align-items: center; justify-content: center; height: 50px; font-weight: bold; font-size: 20px; transition: all 0.4s ease; border-radius: 8px; position: relative; }
+  #container { display: flex; align-items: center; height: 100px; margin-bottom: 40px; margin-top: 40px;}
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #2ecc71; }
+  .mid { background: #e74c3c !important; transform: scale(1.1); }
+  .bounds { border: 4px solid #f1c40f; }
+  .found { background: #2ecc71 !important; transform: scale(1.2); }
+  .eliminated { opacity: 0.2; }
+  .pointer { position: absolute; top: -30px; font-size: 14px; color: #f1c40f; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Binary Search for Target = 7</h1>
+<div id="container"></div>
+<div id="caption">Initializing sorted array...</div>
+<script>
+  let arr = [1, 2, 4, 5, 7, 8, 9, 12, 15];
+  let target = 7;
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  let bars = [];
+  
+  arr.forEach(val => {
+    let bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.innerText = val;
+    container.appendChild(bar);
+    bars.push(bar);
+  });
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function run() {
+    await sleep(1000);
+    let left = 0;
+    let right = arr.length - 1;
+    
+    while (left <= right) {
+        caption.innerText = `Search space: index [${left} ... ${right}]`;
+        for (let i = left; i <= right; i++) bars[i].classList.add('bounds');
+        await sleep(1200);
+        
+        let mid = Math.floor((left + right) / 2);
+        bars[mid].classList.add('mid');
+        let p = document.createElement('div');
+        p.className = 'pointer';
+        p.innerText = 'MID';
+        bars[mid].appendChild(p);
+        
+        caption.innerText = `Calculating mid index: ${mid}. Is ${arr[mid]} == ${target}?`;
+        await sleep(1500);
+        
+        if (arr[mid] === target) {
+            caption.innerText = `Yes! Target ${target} found at index ${mid}.`;
+            bars[mid].classList.replace('mid', 'found');
+            bars[mid].removeChild(p);
+            await sleep(1500);
+            document.title = "DONE";
+            return;
+        } else if (arr[mid] < target) {
+            caption.innerText = `No, ${arr[mid]} < ${target}. Target must be in the right half.`;
+            await sleep(1500);
+            for (let i = left; i <= mid; i++) {
+                bars[i].classList.remove('bounds', 'mid');
+                bars[i].classList.add('eliminated');
+            }
+            bars[mid].removeChild(p);
+            left = mid + 1;
+        } else {
+            caption.innerText = `No, ${arr[mid]} > ${target}. Target must be in the left half.`;
+            await sleep(1500);
+            for (let i = mid; i <= right; i++) {
+                bars[i].classList.remove('bounds', 'mid');
+                bars[i].classList.add('eliminated');
+            }
+            bars[mid].removeChild(p);
+            right = mid - 1;
+        }
+    }
+    caption.innerText = `Search space empty. Target not found.`;
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

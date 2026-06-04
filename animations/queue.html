@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Queue Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #container { display: flex; align-items: center; justify-content: flex-start; height: 150px; width: 600px; border-top: 4px solid #34495e; border-bottom: 4px solid #34495e; padding: 10px; margin-bottom: 20px; overflow: hidden;}
+  .element { min-width: 80px; height: 80px; background: #e67e22; margin-right: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 4px; transition: all 0.5s; opacity: 1;}
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #e67e22; }
+  .entering { transform: translateX(200px); opacity: 0; }
+  .leaving { transform: translateX(-200px); opacity: 0; }
+</style>
+</head>
+<body>
+<h1>Queue (FIFO)</h1>
+<div id="container"></div>
+<div id="caption">Initializing Queue...</div>
+<script>
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let queue = [];
+
+  async function enqueue(val) {
+    caption.innerText = `Enqueueing ${val} to the back...`;
+    let el = document.createElement('div');
+    el.className = 'element entering';
+    el.innerText = val;
+    container.appendChild(el);
+    queue.push(el);
+    
+    await sleep(50);
+    el.classList.remove('entering');
+    await sleep(1000);
+  }
+
+  async function dequeue() {
+    if (queue.length === 0) return;
+    let el = queue.shift();
+    caption.innerText = `Dequeueing ${el.innerText} from the front...`;
+    el.classList.add('leaving');
+    await sleep(500);
+    container.removeChild(el);
+    await sleep(500);
+  }
+
+  async function run() {
+    await sleep(1000);
+    await enqueue(10);
+    await enqueue(20);
+    await enqueue(30);
+    await dequeue();
+    await enqueue(40);
+    await dequeue();
+    await dequeue();
+    await dequeue();
+    caption.innerText = `Queue operations complete!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

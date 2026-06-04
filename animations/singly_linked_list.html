@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Singly Linked List Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #container { display: flex; align-items: center; justify-content: center; height: 150px; width: 800px; margin-bottom: 20px;}
+  .node-wrapper { display: flex; align-items: center; transition: all 0.5s; opacity: 1;}
+  .node { width: 80px; height: 60px; background: #9b59b6; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 8px; border: 2px solid #8e44ad;}
+  .arrow { margin: 0 15px; font-size: 30px; color: #7f8c8d; font-weight: bold;}
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #9b59b6; }
+  .entering-front { transform: translateX(-100px); opacity: 0; }
+  .entering-back { transform: translateX(100px); opacity: 0; }
+  .leaving { transform: translateY(-100px); opacity: 0; }
+</style>
+</head>
+<body>
+<h1>Singly Linked List</h1>
+<div id="container"></div>
+<div id="caption">Initializing Singly Linked List...</div>
+<script>
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let nodes = [];
+
+  function createNodeElement(val) {
+      let wrapper = document.createElement('div');
+      wrapper.className = 'node-wrapper';
+      
+      let node = document.createElement('div');
+      node.className = 'node';
+      node.innerText = val;
+      wrapper.appendChild(node);
+      
+      let arrow = document.createElement('div');
+      arrow.className = 'arrow';
+      arrow.innerText = '→';
+      wrapper.appendChild(arrow);
+      
+      return wrapper;
+  }
+
+  async function push_front(val) {
+    caption.innerText = `push_front(${val}): Creating new head node...`;
+    let wrapper = createNodeElement(val);
+    wrapper.classList.add('entering-front');
+    
+    if (nodes.length === 0) {
+        wrapper.querySelector('.arrow').innerText = '∅';
+    }
+    
+    container.insertBefore(wrapper, container.firstChild);
+    nodes.unshift(wrapper);
+    
+    await sleep(50);
+    wrapper.classList.remove('entering-front');
+    await sleep(1000);
+  }
+
+  async function push_back(val) {
+    caption.innerText = `push_back(${val}): Traversing to the tail and appending...`;
+    let wrapper = createNodeElement(val);
+    wrapper.classList.add('entering-back');
+    wrapper.querySelector('.arrow').innerText = '∅';
+    
+    if (nodes.length > 0) {
+        nodes[nodes.length - 1].querySelector('.arrow').innerText = '→';
+    }
+    
+    container.appendChild(wrapper);
+    nodes.push(wrapper);
+    
+    await sleep(50);
+    wrapper.classList.remove('entering-back');
+    await sleep(1000);
+  }
+
+  async function pop_front() {
+    if (nodes.length === 0) return;
+    let wrapper = nodes.shift();
+    caption.innerText = `pop_front(): Deleting head node...`;
+    wrapper.classList.add('leaving');
+    await sleep(500);
+    container.removeChild(wrapper);
+    await sleep(500);
+  }
+
+  async function run() {
+    await sleep(1000);
+    await push_front(10);
+    await push_front(20);
+    await push_back(30);
+    await pop_front();
+    caption.innerText = `Singly Linked List operations complete!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

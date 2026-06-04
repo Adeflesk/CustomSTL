@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BST Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #container { position: relative; height: 300px; width: 600px; margin-bottom: 20px;}
+  .node { position: absolute; width: 60px; height: 60px; background: #e74c3c; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 50%; border: 2px solid #c0392b; transition: all 1s; opacity: 0; transform: scale(0.5); }
+  .node.visible { opacity: 1; transform: scale(1); }
+  .node.highlight { background: #f1c40f; border-color: #f39c12; }
+  .node.found { background: #2ecc71; border-color: #27ae60; }
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #e74c3c; z-index: 10;}
+</style>
+</head>
+<body>
+<h1>Binary Search Tree</h1>
+<div id="container">
+    <!-- 10 (root) at top center -->
+    <div id="node-10" class="node" style="left: 270px; top: 20px;">10</div>
+    <!-- 5 at bottom left -->
+    <div id="node-5" class="node" style="left: 170px; top: 120px;">5</div>
+    <!-- 15 at bottom right -->
+    <div id="node-15" class="node" style="left: 370px; top: 120px;">15</div>
+</div>
+<div id="caption">Initializing BST...</div>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const caption = document.getElementById('caption');
+  
+  async function run() {
+    await sleep(1000);
+    
+    // Insert 10
+    caption.innerText = "insert(10): Tree is empty, creating root node...";
+    let n10 = document.getElementById('node-10');
+    n10.classList.add('visible');
+    await sleep(2000);
+    
+    // Insert 5
+    caption.innerText = "insert(5): 5 is less than 10, going left...";
+    n10.classList.add('highlight');
+    await sleep(1500);
+    n10.classList.remove('highlight');
+    let n5 = document.getElementById('node-5');
+    n5.classList.add('visible');
+    await sleep(2000);
+    
+    // Insert 15
+    caption.innerText = "insert(15): 15 is greater than 10, going right...";
+    n10.classList.add('highlight');
+    await sleep(1500);
+    n10.classList.remove('highlight');
+    let n15 = document.getElementById('node-15');
+    n15.classList.add('visible');
+    await sleep(2000);
+    
+    // Search 15
+    caption.innerText = "search(15): Checking root (10)...";
+    n10.classList.add('highlight');
+    await sleep(1500);
+    n10.classList.remove('highlight');
+    caption.innerText = "search(15): 15 > 10, checking right child... Found!";
+    n15.classList.add('found');
+    await sleep(2000);
+    n15.classList.remove('found');
+    
+    caption.innerText = "BST operations complete!";
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

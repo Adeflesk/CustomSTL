@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hash Table Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #container { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;}
+  .bucket { display: flex; align-items: center; background: #2c3e50; padding: 10px; border-radius: 8px; width: 600px; height: 50px;}
+  .bucket-label { font-size: 20px; font-weight: bold; width: 100px; color: #95a5a6;}
+  .chain { display: flex; align-items: center; gap: 10px; }
+  .node { background: #3498db; padding: 5px 15px; border-radius: 15px; font-weight: bold; font-size: 18px; transition: all 0.5s; opacity: 1;}
+  .node.entering { transform: scale(0); opacity: 0;}
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #3498db; }
+</style>
+</head>
+<body>
+<h1>Hash Table (Separate Chaining)</h1>
+<div id="container">
+    <div class="bucket"><div class="bucket-label">Bucket 0</div><div class="chain" id="chain-0"></div></div>
+    <div class="bucket"><div class="bucket-label">Bucket 1</div><div class="chain" id="chain-1"></div></div>
+    <div class="bucket"><div class="bucket-label">Bucket 2</div><div class="chain" id="chain-2"></div></div>
+</div>
+<div id="caption">Initializing Hash Table with 3 buckets...</div>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const caption = document.getElementById('caption');
+  
+  async function insert(key, bucketIdx) {
+      caption.innerText = `insert("${key}"): Hashing key... Maps to Bucket ${bucketIdx}!`;
+      await sleep(1500);
+      
+      let chain = document.getElementById(`chain-${bucketIdx}`);
+      let node = document.createElement('div');
+      node.className = 'node entering';
+      node.innerText = key;
+      chain.appendChild(node);
+      
+      await sleep(50);
+      node.classList.remove('entering');
+      await sleep(1500);
+  }
+
+  async function run() {
+    await sleep(1000);
+    await insert("Alice", 1);
+    await insert("Bob", 2);
+    
+    caption.innerText = "insert(\"Charlie\"): Hashing key... Maps to Bucket 1 (COLLISION!)";
+    await sleep(2000);
+    
+    caption.innerText = "Separate Chaining handles collisions by appending to the linked list.";
+    let chain = document.getElementById(`chain-1`);
+    let node = document.createElement('div');
+    node.className = 'node entering';
+    node.innerText = "Charlie";
+    chain.appendChild(node);
+    await sleep(50);
+    node.classList.remove('entering');
+    await sleep(2000);
+    
+    caption.innerText = "Hash Table operations complete!";
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

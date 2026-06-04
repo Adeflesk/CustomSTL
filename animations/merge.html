@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Merge Sort Animation</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  .bar { width: 40px; margin: 0 5px; background: #3498db; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font-weight: bold; font-size: 20px; transition: all 0.4s ease; border-radius: 8px 8px 0 0; }
+  #container { display: flex; align-items: flex-end; height: 250px; margin-bottom: 40px; }
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #3498db; }
+  .active { background: #e67e22 !important; }
+  .comparing { background: #e74c3c !important; }
+  .sorted { background: #2ecc71 !important; }
+</style>
+</head>
+<body>
+<h1>Merge Sort</h1>
+<div id="container"></div>
+<div id="caption">Initializing...</div>
+<script>
+  let arr = [9, 5, 2, 8, 1, 4, 7, 3];
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  let bars = [];
+  
+  arr.forEach(val => {
+    let bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (val * 25) + 'px';
+    bar.innerText = val;
+    container.appendChild(bar);
+    bars.push(bar);
+  });
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function mergeSort(left, right) {
+    if (left >= right) return;
+    let mid = Math.floor((left + right) / 2);
+    
+    caption.innerText = `Splitting [${left}...${right}] into [${left}...${mid}] and [${mid+1}...${right}]`;
+    await sleep(1000);
+    
+    await mergeSort(left, mid);
+    await mergeSort(mid + 1, right);
+    await merge(left, mid, right);
+  }
+
+  async function merge(left, mid, right) {
+    caption.innerText = `Merging sub-arrays [${left}...${mid}] and [${mid+1}...${right}]`;
+    for (let i = left; i <= right; i++) bars[i].classList.add('active');
+    await sleep(1000);
+
+    let temp = [];
+    let i = left, j = mid + 1;
+    while (i <= mid && j <= right) {
+      bars[i].classList.add('comparing');
+      bars[j].classList.add('comparing');
+      caption.innerText = `Comparing ${arr[i]} and ${arr[j]}`;
+      await sleep(800);
+      
+      if (arr[i] <= arr[j]) {
+        temp.push(arr[i]);
+        bars[i].classList.remove('comparing');
+        bars[j].classList.remove('comparing');
+        i++;
+      } else {
+        temp.push(arr[j]);
+        bars[i].classList.remove('comparing');
+        bars[j].classList.remove('comparing');
+        j++;
+      }
+    }
+    while (i <= mid) temp.push(arr[i++]);
+    while (j <= right) temp.push(arr[j++]);
+
+    for (let k = left; k <= right; k++) {
+      arr[k] = temp[k - left];
+      bars[k].style.height = (arr[k] * 25) + 'px';
+      bars[k].innerText = arr[k];
+      bars[k].classList.remove('active');
+      if (left === 0 && right === arr.length - 1) {
+          bars[k].classList.add('sorted');
+      }
+      await sleep(300);
+    }
+  }
+
+  async function run() {
+    await sleep(1000);
+    await mergeSort(0, arr.length - 1);
+    caption.innerText = `Merge sort complete!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stack Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #container { display: flex; flex-direction: column-reverse; align-items: center; height: 300px; width: 200px; border-left: 4px solid #34495e; border-right: 4px solid #34495e; border-bottom: 4px solid #34495e; padding: 10px; margin-bottom: 20px;}
+  .element { width: 100%; height: 50px; background: #3498db; margin-top: 5px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; border-radius: 4px; transition: all 0.5s; opacity: 1;}
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #3498db; }
+  .entering { transform: translateY(-200px); opacity: 0; }
+  .leaving { transform: translateY(-200px); opacity: 0; }
+</style>
+</head>
+<body>
+<h1>Stack (LIFO)</h1>
+<div id="container"></div>
+<div id="caption">Initializing Stack...</div>
+<script>
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let stack = [];
+
+  async function push(val) {
+    caption.innerText = `Pushing ${val} onto the stack...`;
+    let el = document.createElement('div');
+    el.className = 'element entering';
+    el.innerText = val;
+    container.appendChild(el);
+    stack.push(el);
+    
+    // Trigger animation
+    await sleep(50);
+    el.classList.remove('entering');
+    await sleep(1000);
+  }
+
+  async function pop() {
+    if (stack.length === 0) return;
+    let el = stack.pop();
+    caption.innerText = `Popping ${el.innerText} off the top...`;
+    el.classList.add('leaving');
+    await sleep(500);
+    container.removeChild(el);
+    await sleep(500);
+  }
+
+  async function run() {
+    await sleep(1000);
+    await push(10);
+    await push(20);
+    await push(30);
+    await pop();
+    await push(40);
+    await pop();
+    await pop();
+    await pop();
+    caption.innerText = `Stack operations complete!`;
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

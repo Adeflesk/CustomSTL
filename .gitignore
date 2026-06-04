@@ -1,0 +1,18 @@
+# Compiled Objects
+*.o
+test/*.o
+test/vendor/*.o
+
+# Binaries
+test_runner
+test_runner_sanitized
+
+# Test coverage instrumentation files
+*.gcda
+*.gcno
+*.gcov
+test/*.gcda
+test/*.gcno
+
+# OS files
+.DS_Store

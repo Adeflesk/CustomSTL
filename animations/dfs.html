@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DFS Animation</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  #graph { position: relative; width: 400px; height: 300px; margin-bottom: 20px;}
+  .node { position: absolute; width: 50px; height: 50px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; transition: 0.5s;}
+  .node.visited { background: #2ecc71; transform: scale(1.1);}
+  .node.current { background: #f1c40f; color: black; transform: scale(1.2);}
+  .edge { position: absolute; background: #7f8c8d; transform-origin: 0 50%; z-index: -1;}
+  
+  #stack-container { display: flex; gap: 5px; height: 50px; align-items: center; margin-bottom: 20px; flex-direction: row-reverse;}
+  .stack-slot { width: 40px; height: 40px; background: #95a5a6; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 4px; transition: 0.5s; opacity: 1;}
+  .stack-slot.entering { transform: scale(0); opacity: 0; }
+  .stack-slot.leaving { transform: translateY(-50px); opacity: 0; }
+  
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #e74c3c; }
+</style>
+</head>
+<body>
+<h1>Depth-First Search (DFS)</h1>
+<div id="graph">
+  <div id="edge-AB" class="edge" style="width: 100px; height: 4px; left: 200px; top: 75px; transform: rotate(-30deg);"></div>
+  <div id="edge-AC" class="edge" style="width: 100px; height: 4px; left: 200px; top: 75px; transform: rotate(30deg);"></div>
+  <div id="edge-BD" class="edge" style="width: 80px; height: 4px; left: 110px; top: 125px; transform: rotate(90deg);"></div>
+  <div id="edge-CE" class="edge" style="width: 80px; height: 4px; left: 290px; top: 125px; transform: rotate(90deg);"></div>
+  
+  <div id="node-A" class="node" style="left: 175px; top: 50px;">A</div>
+  <div id="node-B" class="node" style="left: 85px; top: 100px;">B</div>
+  <div id="node-C" class="node" style="left: 265px; top: 100px;">C</div>
+  <div id="node-D" class="node" style="left: 85px; top: 200px;">D</div>
+  <div id="node-E" class="node" style="left: 265px; top: 200px;">E</div>
+</div>
+<div id="stack-container"></div>
+<div id="caption">Initializing graph...</div>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const caption = document.getElementById('caption');
+  const sc = document.getElementById('stack-container');
+  let sElements = [];
+  
+  function pushS(val) {
+      let el = document.createElement('div');
+      el.className = 'stack-slot entering';
+      el.innerText = val;
+      sc.prepend(el); // Stack goes left
+      sElements.push(el);
+      setTimeout(() => el.classList.remove('entering'), 50);
+  }
+  
+  function popS() {
+      if (sElements.length === 0) return null;
+      let el = sElements.pop();
+      el.classList.add('leaving');
+      setTimeout(() => el.remove(), 500);
+      return el.innerText;
+  }
+  
+  async function visit(node, cap) {
+      caption.innerText = cap;
+      document.getElementById(`node-${node}`).classList.add('visited');
+      await sleep(1500);
+  }
+  
+  async function run() {
+    await sleep(1000);
+    caption.innerText = "Push start node A to stack";
+    pushS('A');
+    await sleep(1500);
+    
+    // Pop A
+    popS();
+    document.getElementById(`node-A`).classList.add('current');
+    await visit('A', "Pop A, mark visited. Push neighbors C, B");
+    document.getElementById(`node-A`).classList.remove('current');
+    pushS('C'); pushS('B');
+    await sleep(1500);
+    
+    // Pop B
+    popS();
+    document.getElementById(`node-B`).classList.add('current');
+    await visit('B', "Pop B, mark visited. Push neighbor D");
+    document.getElementById(`node-B`).classList.remove('current');
+    pushS('D');
+    await sleep(1500);
+    
+    // Pop D
+    popS();
+    document.getElementById(`node-D`).classList.add('current');
+    await visit('D', "Pop D, mark visited. No unvisited neighbors.");
+    document.getElementById(`node-D`).classList.remove('current');
+    await sleep(1500);
+    
+    // Pop C
+    popS();
+    document.getElementById(`node-C`).classList.add('current');
+    await visit('C', "Pop C, mark visited. Push neighbor E");
+    document.getElementById(`node-C`).classList.remove('current');
+    pushS('E');
+    await sleep(1500);
+    
+    // Pop E
+    popS();
+    document.getElementById(`node-E`).classList.add('current');
+    await visit('E', "Pop E, mark visited. No unvisited neighbors.");
+    document.getElementById(`node-E`).classList.remove('current');
+    await sleep(1500);
+    
+    caption.innerText = "Stack is empty. DFS complete!";
+    await sleep(1000);
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>

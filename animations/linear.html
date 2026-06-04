@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Linear Search Animation</title>
+<style>
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #1e1e1e; color: white; }
+  .bar { width: 60px; margin: 0 10px; background: #3498db; display: flex; align-items: center; justify-content: center; height: 60px; font-weight: bold; font-size: 24px; transition: all 0.4s ease; border-radius: 8px; }
+  #container { display: flex; align-items: center; height: 100px; margin-bottom: 40px; }
+  #caption { font-size: 20px; text-align: center; height: 60px; max-width: 600px; background: #2c3e50; padding: 15px 30px; border-radius: 8px; border-left: 5px solid #e74c3c; }
+  .scanning { background: #e74c3c !important; transform: scale(1.1); }
+  .found { background: #2ecc71 !important; transform: scale(1.2); }
+  .miss { opacity: 0.3; }
+</style>
+</head>
+<body>
+<h1>Linear Search for Target = 8</h1>
+<div id="container"></div>
+<div id="caption">Initializing...</div>
+<script>
+  let arr = [5, 2, 9, 1, 8, 4];
+  let target = 8;
+  const container = document.getElementById('container');
+  const caption = document.getElementById('caption');
+  let bars = [];
+  
+  arr.forEach(val => {
+    let bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.innerText = val;
+    container.appendChild(bar);
+    bars.push(bar);
+  });
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function run() {
+    await sleep(1000);
+    for (let i = 0; i < arr.length; i++) {
+        caption.innerText = `Checking index ${i}: is ${arr[i]} == ${target}?`;
+        bars[i].classList.add('scanning');
+        await sleep(1200);
+        
+        if (arr[i] === target) {
+            caption.innerText = `Yes! Target ${target} found at index ${i}.`;
+            bars[i].classList.replace('scanning', 'found');
+            await sleep(1500);
+            document.title = "DONE";
+            return;
+        } else {
+            caption.innerText = `No. Moving to the next element.`;
+            bars[i].classList.remove('scanning');
+            bars[i].classList.add('miss');
+            await sleep(600);
+        }
+    }
+    caption.innerText = `Target not found in array.`;
+    document.title = "DONE";
+  }
+  run();
+</script>
+</body>
+</html>
