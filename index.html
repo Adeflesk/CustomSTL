@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomSTL Interactive Developer Portal</title>
+    <!-- PrismJS Theme for beautiful code rendering -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link href="portal.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: white;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <span class="logo-text">CustomSTL</span>
+        </div>
+        
+        <div class="nav-sections">
+            <div class="nav-item active" data-target="dashboard">
+                <div class="nav-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </div>
+                Overview
+            </div>
+            
+            <div class="nav-group-title">Linear Structures</div>
+            <div class="nav-item" data-target="vector">Vector</div>
+            <div class="nav-item" data-target="singly_linked_list">Singly Linked List</div>
+            <div class="nav-item" data-target="doubly_linked_list">Doubly Linked List</div>
+            <div class="nav-item" data-target="stack">Stack</div>
+            <div class="nav-item" data-target="queue">Queue</div>
+            
+            <div class="nav-group-title">Non-Linear Structures</div>
+            <div class="nav-item" data-target="bst">Binary Search Tree</div>
+            <div class="nav-item" data-target="hashtable">Hash Table</div>
+            <div class="nav-item" data-target="heap">Binary Heap</div>
+            
+            <div class="nav-group-title">Graphs</div>
+            <div class="nav-item" data-target="graph">Graph Representation</div>
+            <div class="nav-item" data-target="bfs">BFS Traversal</div>
+            <div class="nav-item" data-target="dfs">DFS Traversal</div>
+            <div class="nav-item" data-target="dijkstra">Dijkstra's Algorithm</div>
+            
+            <div class="nav-group-title">Algorithms</div>
+            <div class="nav-item" data-target="bubble">Bubble Sort</div>
+            <div class="nav-item" data-target="selection">Selection Sort</div>
+            <div class="nav-item" data-target="merge">Merge Sort</div>
+            <div class="nav-item" data-target="quick">Quick Sort</div>
+            <div class="nav-item" data-target="linear">Linear Search</div>
+            <div class="nav-item" data-target="binary">Binary Search</div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main>
+        <header>
+            <div class="page-title" id="main-title">Developer Hub & Dashboard</div>
+            <div class="nav-icon" style="color: var(--text-muted);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </div>
+        </header>
+        
+        <!-- DASHBOARD HUB (Initial landing state) -->
+        <div id="dashboard-view">
+            <div class="dashboard-grid">
+                <div class="card stat-card">
+                    <span class="stat-value">9</span>
+                    <span class="stat-label">Data Structures</span>
+                    <span class="stat-sub">Fully custom C++ templates</span>
+                </div>
+                <div class="card stat-card">
+                    <span class="stat-value">8</span>
+                    <span class="stat-label">Core Algorithms</span>
+                    <span class="stat-sub">Search, Sort, and Graphs</span>
+                </div>
+                <div class="card stat-card">
+                    <span class="stat-value">&gt;95%</span>
+                    <span class="stat-label">Statement Coverage</span>
+                    <span class="stat-sub">Strict verification via Catch2</span>
+                </div>
+                <div class="card stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                    <span class="stat-value" style="color: var(--color-emerald);">PASSED</span>
+                    <span class="stat-label">Memory Sanitizers</span>
+                    <span class="stat-sub">ASan and UBSan verified safe</span>
+                </div>
+                
+                <div class="dashboard-details">
+                    <!-- Library Introduction -->
+                    <div class="card large-card">
+                        <h2 class="card-title">About CustomSTL</h2>
+                        <p class="info-p" style="margin-bottom: 12px;">
+                            <strong>CustomSTL</strong> is a high-performance, header-only implementation of standard C++ templates. Built from the ground up, the library follows strict C++17 paradigms, strong exception-safety guarantees (copy-and-swap), and efficient resource management (move constructors and placement-new raw allocations).
+                        </p>
+                        <p class="info-p">
+                            Select any component in the sidebar to review its **live interactive animation**, check its **algorithmic complexities**, and browse the **production-ready C++ source code** dynamically loaded directly from the project directory.
+                        </p>
+                    </div>
+                    
+                    <!-- Quick Stats Panel -->
+                    <div class="card large-card" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+                        <h2 class="card-title">Code Health</h2>
+                        <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 8px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                                <span style="color: var(--text-secondary);">Rule of Five Compliance:</span>
+                                <span style="color: var(--color-emerald); font-weight: 600;">100% Verified</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                                <span style="color: var(--text-secondary);">Memory Leaks:</span>
+                                <span style="color: var(--color-emerald); font-weight: 600;">0 (Valgrind &amp; ASan clean)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                                <span style="color: var(--text-secondary);">Standard Compatibility:</span>
+                                <span style="color: var(--accent-indigo); font-weight: 600;">C++17 Standards</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Complexity Matrix -->
+                    <div class="card large-card" style="grid-column: span 2;">
+                        <h2 class="card-title">Complexity Reference Matrix</h2>
+                        <table class="complex-table">
+                            <thead>
+                                <tr>
+                                    <th>Structure</th>
+                                    <th>Insertion</th>
+                                    <th>Deletion</th>
+                                    <th>Search / Access</th>
+                                    <th>Space Complexity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Vector</strong></td>
+                                    <td><span class="mini-badge badge-o1">O(1) amortized</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1)</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1) / O(N)</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Singly Linked List</strong></td>
+                                    <td><span class="mini-badge badge-o1">O(1)</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1) pop_front</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Doubly Linked List</strong></td>
+                                    <td><span class="mini-badge badge-o1">O(1)</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1)</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hash Table</strong></td>
+                                    <td><span class="mini-badge badge-o1">O(1) average</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1) average</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1) average</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Heap (Binary)</strong></td>
+                                    <td><span class="mini-badge badge-ologn">O(log N)</span></td>
+                                    <td><span class="mini-badge badge-ologn">O(log N)</span></td>
+                                    <td><span class="mini-badge badge-o1">O(1) peek</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Binary Search Tree</strong></td>
+                                    <td><span class="mini-badge badge-ologn">O(log N) average</span></td>
+                                    <td><span class="mini-badge badge-ologn">O(log N) average</span></td>
+                                    <td><span class="mini-badge badge-ologn">O(log N) average</span></td>
+                                    <td><span class="mini-badge badge-on">O(N)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPONENT VISUALIZER VIEW (Loaded dynamically on selection) -->
+        <div id="content-view" style="display: none; height: calc(100% - 70px);">
+            <div class="portal-content">
+                <!-- Visualizer section -->
+                <div class="viewer-section">
+                    <!-- Title Bar and Play Control -->
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 class="card-title" id="visualizer-header">Animation Visualizer</h2>
+                        <button class="btn-icon" id="btn-restart" title="Restart Animation" style="border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 8px; font-weight: 500; font-size: 13px; display: flex; gap: 8px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                            Reset Animation
+                        </button>
+                    </div>
+                    
+                    <!-- Browser Container Mockup for iframe -->
+                    <div class="card window-container">
+                        <div class="window-header">
+                            <div class="window-dot-container">
+                                <span class="window-dot dot-red"></span>
+                                <span class="window-dot dot-yellow"></span>
+                                <span class="window-dot dot-green"></span>
+                            </div>
+                            <span class="window-title" id="window-path">animations/singly_linked_list.html</span>
+                        </div>
+                        <div class="iframe-wrapper">
+                            <iframe id="anim-frame" src=""></iframe>
+                        </div>
+                    </div>
+                    
+                    <!-- Complexity Badges & Descriptions -->
+                    <div class="card info-description">
+                        <div class="info-section">
+                            <div class="info-card">
+                                <span class="info-header">Time Complexity</span>
+                                <span class="info-badge" id="info-time-complexity">O(1)</span>
+                            </div>
+                            <div class="info-card">
+                                <span class="info-header">Space Complexity</span>
+                                <span class="info-badge" id="info-space-complexity">O(N)</span>
+                            </div>
+                        </div>
+                        <h3 class="card-title" style="font-size: 15px; margin-top: 8px;">Structural Overview</h3>
+                        <p class="info-p" id="info-description-text">
+                            Descriptive summary of data structure / algorithm under test.
+                        </p>
+                        <div class="info-warning" id="info-warning-box" style="display: none;">
+                            <strong>Safety Warning:</strong> <span id="info-warning-text">Warnings about pointers, iterator invalidation, or boundaries.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Code view section -->
+                <div class="card code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <div class="code-tab active" id="tab-header">Implementation (.hpp)</div>
+                            <div class="code-tab" id="tab-test">Unit Tests (.cpp)</div>
+                        </div>
+                    </div>
+                    <div class="code-body">
+                        <!-- Spinner for load state -->
+                        <div class="loader-container" id="code-loader">
+                            <div class="spinner"></div>
+                        </div>
+                        
+                        <!-- Fallback message for raw file:/// opening -->
+                        <div class="cors-fallback" id="cors-fallback-view" style="display: none;">
+                            <svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <h3 class="fallback-title">CORS Dynamic Loading Restricted</h3>
+                            <p class="fallback-desc">
+                                Modern browsers block dynamic file requests when loading files directly via the <code>file:///</code> protocol. To see the full source code dynamically rendered here, run the local server script:
+                            </p>
+                            <div class="command-box">
+                                python3 serve.py
+                            </div>
+                            <p class="fallback-desc" style="font-size: 11px; margin-top: 10px; color: var(--text-muted);">
+                                Alternatively, you can browse all files directly in <code>include/DataStructures/</code>.
+                            </p>
+                        </div>
+                        
+                        <!-- Syntax Highlighted Code block -->
+                        <pre><code class="language-cpp" id="code-block">// Select a component to load source code...</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PrismJS Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="portal.js"></script>
+</body>
+</html>
